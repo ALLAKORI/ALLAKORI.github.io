@@ -34,7 +34,8 @@ function generate(){
  const output=(outputField?.value||'').trim();
  if(output && active.capture===true){
    if(/[\\r\\n\\0]/.test(output))return {ok:false,text:'Invalid output path.'};
-   s+=' 2>&1 | tee -a '+quote(output);
+   const winShell=/Windows|PowerShell/i.test(active.shell||'');
+   s=winShell?(s+' 2>&1 | Tee-Object -FilePath '+quote(output)+' -Append'):('set -o pipefail; '+s+' 2>&1 | tee -a '+quote(output));
  }
  return {ok:true,text:s};
 }
@@ -159,7 +160,7 @@ $('copy').addEventListener('click',async()=>{
  const ta=document.createElement('textarea');ta.value=r.text;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();
  $('status').textContent=ok?'Copied to clipboard.':'Select and copy the command above manually.';
 });
-$('reset').addEventListener('click',()=>{for(const [k,v] of Object.entries(sample))$(k).value=v;render()});
+$('reset').addEventListener('click',()=>{for(const [k,v] of Object.entries(sample))$(k).value=v;if(outputField)outputField.value='';render()});
 list();
 })();
 </script></body></html>

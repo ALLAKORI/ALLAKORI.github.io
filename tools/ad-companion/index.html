@@ -33,7 +33,7 @@ function generate(){
  let s=active.cmd;for(const k of needed){const v=vals[k];const value=(k==='password'||k==='hash'||k==='ticket')?quote(v):/^[a-zA-Z0-9._@/\-]+$/.test(v)?v:quote(v);s=s.replaceAll('{'+k+'}',value)}
  const output=(outputField?.value||'').trim();
  if(output && active.capture===true){
-   if(/[\\r\\n\\0]/.test(output))return {ok:false,text:'Invalid output path.'};
+   if(/[\r\n\0]/.test(output))return {ok:false,text:'Invalid output path.'};
    const winShell=/Windows|PowerShell/i.test(active.shell||'');
    s=winShell?(s+' 2>&1 | Tee-Object -FilePath '+quote(output)+' -Append'):('set -o pipefail; '+s+' 2>&1 | tee -a '+quote(output));
  }

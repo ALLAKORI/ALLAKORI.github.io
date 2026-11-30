@@ -89,29 +89,33 @@ impacket-wmiexec -hashes :&lt;NT_HASH&gt; corp.local/labadmin@10.10.11.42 whoami
 <p><strong>Upstream references:</strong> <a href="https://github.com/fortra/impacket/tree/master/examples">Fortra Impacket examples</a> and <a href="https://www.kali.org/tools/impacket-scripts/">Kali Impacket command-help reference</a>. Commands in this section have been checked against documentation, not individually tested on the user's Windows domain.</p>
 </section><section id="operator"><h2>14 / Operator workflows: RDP, WinRM, LDAP, MSSQL and host context</h2>
 <p>AD attacks and troubleshooting do not stop at LDAP/SMB. Often the decisive next step is identifying which <em>remote access protocol</em> accepts the current identity, and which operations that identity may perform. A domain account, a local administrator and a valid ticket are different states.</p>
-<h3>14.1 FreeRDP 3.x (Kali)</h3>
+<h3>14.1 RDP authentication assessment and lockout guardrails</h3>
+<p>For an explicitly approved lab, begin with one named test account and one target. Confirm RDP reachability, account scope, domain/local identity context, domain and fine-grained password policy, lockout threshold/window/reset counter, source IP, allowed test window and monitoring contact. A policy query is evidence, not permission to test. Never assume one attempt is safe on every account.</p>
+<pre>nxc rdp 10.10.11.42 -u lab-test-user -p 'LAB_ONLY_VALUE'</pre>
+<p>This is a single-account authentication check, not a spray. Confirm the installed NetExec RDP module with <code>nxc rdp --help</code>. An accepted authentication response does not prove that an interactive desktop logon is allowed. Record the exact account, time, source, target, tool version and sanitized outcome. A multi-account password-list spray can trigger lockouts and detection; this manual does not provide an executable RDP spraying workflow.</p>
+<h3>14.2 FreeRDP 3.x (Kali)</h3>
 <pre>xfreerdp3 /v:10.10.11.42 /u:analyst /d:corp.local /cert:tofu +dynamic-resolution
 xfreerdp3 /v:10.10.11.42 /u:labadmin /d:corp.local /pth:&lt;NT_HASH&gt; /cert:tofu
 xfreerdp3 /v:10.10.11.42 /u:analyst /d:corp.local +auth-only
 xfreerdp3 /v:10.10.11.42 /u:analyst /d:corp.local /cert:tofu +f</pre>
 <p>FreeRDP 3 uses <code>xfreerdp3</code> on many Kali builds, while others also expose <code>xfreerdp</code>. The first command prompts for a password; a provided <code>/p:</code> argument can leak credentials in process listings and history. For certificate handling, prefer an expected certificate name/fingerprint or <code>/cert:tofu</code> to blind <code>/cert:ignore</code>. The <code>/pth:</code> option uses Restricted Admin and requires compatible target policy and rights; it does not make a nonadministrator an administrator. <code>+auth-only</code> checks authentication, not the right to launch a desktop.</p>
 <p><strong>Redirection:</strong> <code>/drive:labshare,$PWD/lab-share</code> maps a narrowly scoped local directory; avoid redirecting personal files or sensitive credentials.</p>
-<h3>14.2 WinRM, PowerShell and tickets</h3>
+<h3>14.3 WinRM, PowerShell and tickets</h3>
 <pre>nxc winrm 10.10.11.42 -d corp.local -u analyst -p 'LabPassword!'
 evil-winrm -i 10.10.11.42 -u analyst -H &lt;NT_HASH&gt;
 evil-winrm -i dc01.corp.local -r corp.local -u analyst
 nxc winrm 10.10.11.42 -d corp.local -u analyst -p 'LabPassword!' -X 'whoami /all'</pre>
 <p>WinRM on 5985 and 5986 may be reachable while login or command execution is denied. Always distinguish credentials accepted by SMB from membership or policies authorizing remote management. Kerberos WinRM requires coherent DNS realm, tickets and service principal names.</p>
-<h3>14.3 LDAP delegation, LAPS and gMSA</h3>
+<h3>14.4 LDAP delegation, LAPS and gMSA</h3>
 <pre>nxc ldap 10.10.11.42 -d corp.local -u analyst -p 'LabPassword!' --find-delegation
 nxc ldap 10.10.11.42 -d corp.local -u analyst -p 'LabPassword!' --get-sid</pre>
 <p>The interactive catalog also covers trusted-for-delegation, gMSA and LAPS checks. LAPS and gMSA material can include sensitive credentials: permissions and exposure findings require careful handling; never upload resulting secrets to a public repository. Installed NetExec modules and subcommands can vary by release.</p>
-<h3>14.4 Microsoft SQL Server as an AD-integrated surface</h3>
+<h3>14.5 Microsoft SQL Server as an AD-integrated surface</h3>
 <pre>nxc mssql 10.10.11.42 -d corp.local -u analyst -p 'LabPassword!'
 nxc mssql 10.10.11.42 -d corp.local -u analyst -p 'LabPassword!' -q 'SELECT SYSTEM_USER, ORIGINAL_LOGIN(), DB_NAME();'
 impacket-mssqlclient -windows-auth corp.local/analyst@10.10.11.42</pre>
 <p>SQL login success is not equivalent to sysadmin, operating-system privilege or command execution. A normal Windows account may be a limited SQL principal. Use read-only identity/context queries first.</p>
-<h3>14.5 Windows host verification</h3>
+<h3>14.6 Windows host verification</h3>
 <pre>whoami /all
 gpresult /r
 systeminfo

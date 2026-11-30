@@ -91,6 +91,18 @@ This update adds **30 source-reviewed command recipes** for FreeRDP 3.x, RDP cer
 
 References: [Kali FreeRDP3](https://www.kali.org/tools/freerdp3/), [Evil-WinRM](https://github.com/Hackplayers/evil-winrm), [NetExec](https://www.netexec.wiki/), [Impacket](https://github.com/fortra/impacket/tree/master/examples).
 
+
+## v1.0 candidate — evidence capture and starting-position playbooks (30 November 2026)
+
+This candidate is isolated on `feature/ad-companion-v1.0-playbooks`; it has not been merged into `main`.
+
+- The generator now contains **126 recipes**, including a scoped, single-account RDP authentication check.
+- Optional output capture is enabled for scan, discovery, inventory and enumeration recipes. Linux-like commands use `set -o pipefail; ... 2>&1 | tee -a <file>`; PowerShell recipes use `Tee-Object -Append`. The field is optional and reset with the other inputs.
+- The English manual adds NTLM relay/coercion preconditions and defensive controls; Shadow Credentials attribute-right assessment; DCSync replication-right assessment; GPO/RSoP scope validation; and an AD glossary.
+- The new PDF is a 12-page, A4, print-oriented companion focused on the five starting positions: no credentials, low-privileged domain account, Windows shell, local administrator, and multi-domain/forest. It includes a contents page, evidence template, collection tables, interpretation branches, decision trees and stage-transition criteria.
+- High-impact credential extraction, authentication relay, key-credential writes, GPO modification and multi-account password spraying are not provided as executable procedures. Their preconditions, observable evidence, controls and safe validation boundaries are documented instead.
+- Every version-sensitive tool interface must be checked against the installed `--help`; examples are syntax-reviewed, not target-tested by this release.
+
 ## Longer-term roadmap
 
 Implement a structured source of truth shared by generator and typeset PDF; add reproducible GOAD, Windows Server 2025, AD CS, BloodHound CE and cross-forest tests; document GPO/OU effective-permission, dMSA/BadSuccessor, delegation, NTLM relay preconditions, detection, rollback and patch dependencies. Avoid publishing real credentials, host inventories, private certificates or sensitive tickets.

@@ -68,6 +68,13 @@
 }
   </script>
   <link rel="stylesheet" href="assets/editorial.css?v=20261118-writing">
+  <style>
+    .editorial-footer-social a { width: 64px; min-width: 64px; height: 54px; padding: 0; }
+    .editorial-footer-social .social-brand-icon { display: block; width: 23px; height: 23px; object-fit: contain; }
+    .editorial-footer-social .social-mail-icon { color: currentColor; }
+    .editorial-footer-social a:hover .social-brand-icon { transform: scale(1.08); }
+    .editorial-footer-social .social-brand-icon { transition: transform .18s ease; }
+  </style>
 </head>
 <body>
   <div class="shell">
@@ -450,12 +457,11 @@
       </section>
 
       <div class="editorial-footer-links"><div class="social editorial-footer-social" aria-label="Professional profiles and contact">
-        <a href="https://github.com/ALLAKORI" target="_blank" rel="noreferrer">Gh</a>
-        <a href="https://www.linkedin.com/in/kossi-richard-allado-50177b2a5" target="_blank" rel="noreferrer">In</a>
-        <a href="https://tryhackme.com/p/allakori" target="_blank" rel="noreferrer">THM</a>
-        <a href="https://profile.hackthebox.com/profile/019d03a0-4529-7233-b8f5-6fe1e7a7e02b" target="_blank" rel="noreferrer">HTB</a>
-        <span class="social-divider" aria-hidden="true"></span>
-        <a href="mailto:alladokossirichard2025@gmail.com">@</a>
+        <a href="https://github.com/ALLAKORI" target="_blank" rel="noreferrer" aria-label="GitHub" title="GitHub"><img class="social-brand-icon" src="https://cdn.simpleicons.org/github/ffffff" alt="" aria-hidden="true"></a>
+        <a href="https://www.linkedin.com/in/kossi-richard-allado-50177b2a5" target="_blank" rel="noreferrer" aria-label="LinkedIn" title="LinkedIn"><img class="social-brand-icon" src="https://cdn.simpleicons.org/linkedin/0A66C2" alt="" aria-hidden="true"></a>
+        <a href="https://tryhackme.com/p/allakori" target="_blank" rel="noreferrer" aria-label="TryHackMe" title="TryHackMe"><img class="social-brand-icon" src="https://cdn.simpleicons.org/tryhackme/C11111" alt="" aria-hidden="true"></a>
+        <a href="https://profile.hackthebox.com/profile/019d03a0-4529-7233-b8f5-6fe1e7a7e02b" target="_blank" rel="noreferrer" aria-label="Hack The Box" title="Hack The Box"><img class="social-brand-icon" src="https://cdn.simpleicons.org/hackthebox/9FEF00" alt="" aria-hidden="true"></a>
+        <a href="mailto:alladokossirichard2025@gmail.com" aria-label="Email" title="Email"><svg class="social-brand-icon social-mail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div></div>
   <footer class="footer mono">2026 Kossi Richard Allado. Cybersecurity & Applied AI portfolio.<small>Last updated: November 2026</small></footer>
     </main>

@@ -327,3 +327,10 @@ body #selected-work .evidence-card .actions a:focus-visible::after{transform:tra
  body #selected-work .evidence-card .actions a::after{transition:none!important}
  body #selected-work .evidence-card:hover,body .hero .actions a.btn:hover{transform:none!important}
 }
+
+
+/* 2026-12-07 · Consistent recognizable brand marks across every portfolio page. */
+.editorial-footer-social a{width:64px;min-width:64px;height:54px;padding:0}
+.editorial-footer-social .social-brand-icon{display:block;width:23px;height:23px;object-fit:contain;transition:transform .18s ease}
+.editorial-footer-social .social-mail-icon{color:currentColor}
+.editorial-footer-social a:hover .social-brand-icon{transform:scale(1.08)}

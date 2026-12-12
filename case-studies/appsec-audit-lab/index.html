@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1422" />
+  <meta name="description" content="An academic application security lab: a containerized task manager, Trivy and Aikido findings, hardening, and CI security scans." />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="AppSec Audit Lab | Kossi Richard Allado" />
+  <meta property="og:description" content="A team project exploring application security, image scanning and remediation in a controlled DevSecOps lab." />
+  <meta property="og:image" content="https://allakori.github.io/assets/brand-social.svg" />
+  <meta property="og:url" content="https://allakori.github.io/case-studies/appsec-audit-lab/" />
+  <link rel="canonical" href="https://allakori.github.io/case-studies/appsec-audit-lab/" />
+  <title>AppSec Audit Lab | Kossi Richard Allado</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/brand-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css?v=20261103-recruiter" />
+  <link rel="stylesheet" href="../../assets/portfolio-refresh.css?v=20261112-header" />
+  <link rel="stylesheet" href="../../assets/editorial.css?v=20261207-social-icons" />
+  <link rel="stylesheet" href="../../assets/appsec-case.css?v=20261212" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="editorial-header-content">
+        <div class="profile"><a class="editorial-brand" href="../../index.html" aria-label="allakori — Home"><span class="editorial-mark" aria-hidden="true">a.</span><span class="editorial-wordmark">allakori</span></a></div>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../../projects.html">Work</a>
+          <a href="../../labs.html" class="active" aria-current="page">Labs</a>
+          <a href="../../writeups.html">Writing</a>
+          <a href="../../index.html#whoami">About</a>
+          <a href="../../cv.html">CV</a>
+          <details class="editorial-more">
+            <summary aria-label="Additional navigation" data-en="More &lt;span aria-hidden='true'&gt;⌄&lt;/span&gt;" data-fr="Plus &lt;span aria-hidden='true'&gt;⌄&lt;/span&gt;">More <span aria-hidden="true">⌄</span></summary>
+            <a href="../../proof.html">Proof</a>
+            <a href="../../index.html#evidence-atlas">Evidence Atlas</a>
+            <a href="../../tools/ad-companion/index.html" data-en="AD Companion" data-fr="Compagnon AD">AD Companion</a>
+          </details>
+        </nav>
+      </div>
+    </aside>
+    <main class="page appsec-case">
+      <header class="appsec-hero">
+        <a class="appsec-back" href="../../labs.html#appsec-audit-lab" data-en="← Back to security labs" data-fr="← Retour aux labs de sécurité">← Back to security labs</a>
+        <p class="appsec-kicker" data-en="Academic team project / AppSec / 2026" data-fr="Projet académique en binôme / AppSec / 2026">Academic team project / AppSec / 2026</p>
+        <h1 data-en="AppSec Audit Lab: from findings to fixes." data-fr="AppSec Audit Lab : des constats aux corrections.">AppSec Audit Lab: from findings to fixes.</h1>
+        <p class="appsec-lede" data-en="A controlled audit of an intentionally vulnerable task manager, combining Trivy and Aikido to examine its dependencies, container and application code." data-fr="Audit contrôlé d'un gestionnaire de tâches volontairement vulnérable, associant Trivy et Aikido pour examiner ses dépendances, son conteneur et son code.">A controlled audit of an intentionally vulnerable task manager, combining Trivy and Aikido to examine its dependencies, container and application code.</p>
+        <div class="appsec-pills" aria-label="Project technologies"><span>Trivy</span><span>Aikido</span><span>Node.js</span><span>Docker</span><span>GitHub Actions</span><span>Kubernetes</span></div>
+        <div class="actions">
+          <a class="btn primary" href="#results" data-en="Explore the results" data-fr="Voir les résultats">Explore the results</a>
+          <a class="btn" href="#contribution" data-en="My contribution" data-fr="Ma contribution">My contribution</a>
+        </div>
+        <p class="appsec-credit" data-en="Academic team project by Kossi Richard Allado and SAAD Eddine El Jarida. The repository is private." data-fr="Projet académique réalisé par Kossi Richard Allado et SAAD Eddine El Jarida. Le dépôt est privé.">Academic team project by Kossi Richard Allado and SAAD Eddine El Jarida. The repository is private.</p>
+      </header>
+
+      <section class="appsec-section" id="approach" aria-labelledby="approach-title">
+        <p class="appsec-kicker" data-en="01 / Approach" data-fr="01 / Démarche">01 / Approach</p>
+        <h2 id="approach-title" data-en="A small application, a complete audit cycle." data-fr="Une petite application, un cycle d'audit complet.">A small application, a complete audit cycle.</h2>
+        <p data-en="The lab uses an Express and SQLite task manager as a shared target. Its vulnerable version is kept separate so the team can compare findings with a hardened branch." data-fr="Le laboratoire utilise un gestionnaire de tâches Express et SQLite comme cible commune. Sa version vulnérable reste séparée afin de comparer les constats avec une branche durcie.">The lab uses an Express and SQLite task manager as a shared target. Its vulnerable version is kept separate so the team can compare findings with a hardened branch.</p>
+        <div class="appsec-flow">
+          <article class="appsec-block"><p class="appsec-kicker">01 / BUILD</p><h3 data-en="Prepare the target" data-fr="Préparer la cible">Prepare the target</h3><p data-en="Build and containerize the task manager for local use." data-fr="Construire et conteneuriser le gestionnaire de tâches pour un usage local.">Build and containerize the task manager for local use.</p></article>
+          <article class="appsec-block"><p class="appsec-kicker">02 / SCAN</p><h3 data-en="Review findings" data-fr="Examiner les constats">Review findings</h3><p data-en="Inspect dependencies, the image, configuration and code." data-fr="Examiner les dépendances, l'image, la configuration et le code.">Inspect dependencies, the image, configuration and code.</p></article>
+          <article class="appsec-block"><p class="appsec-kicker">03 / FIX</p><h3 data-en="Harden separately" data-fr="Durcir séparément">Harden separately</h3><p data-en="Address selected findings on a dedicated branch." data-fr="Corriger certains constats sur une branche dédiée.">Address selected findings on a dedicated branch.</p></article>
+          <article class="appsec-block"><p class="appsec-kicker">04 / COMPARE</p><h3 data-en="Scan again" data-fr="Relancer les scans">Scan again</h3><p data-en="Compare historical findings and document remaining risks." data-fr="Comparer les constats et documenter les risques restants.">Compare historical findings and document remaining risks.</p></article>
+        </div>
+      </section>
+
+      <section class="appsec-section" id="results" aria-labelledby="results-title">
+        <p class="appsec-kicker" data-en="02 / Results" data-fr="02 / Résultats">02 / Results</p>
+        <h2 id="results-title" data-en="What changed after hardening?" data-fr="Qu'a changé le durcissement ?">What changed after hardening?</h2>
+        <p data-en="Trivy's image scans recorded the following package–vulnerability matches on 6 November 2026. These are historical scan results, not counts of distinct CVEs." data-fr="Les scans d'image Trivy du 6 novembre 2026 ont relevé les correspondances paquet–vulnérabilité suivantes. Ces résultats historiques ne représentent pas un nombre de CVE distinctes.">Trivy's image scans recorded the following package–vulnerability matches on 6 November 2026. These are historical scan results, not counts of distinct CVEs.</p>
+        <div class="appsec-results">
+          <article class="appsec-result"><p class="appsec-kicker" data-en="Vulnerable image" data-fr="Image vulnérable">Vulnerable image</p><strong>14,779</strong><p data-en="package–vulnerability matches" data-fr="correspondances paquet–vulnérabilité">package–vulnerability matches</p><small data-en="250 critical matches" data-fr="250 correspondances critiques">250 critical matches</small></article>
+          <article class="appsec-result"><p class="appsec-kicker" data-en="Hardened image" data-fr="Image durcie">Hardened image</p><strong>332</strong><p data-en="package–vulnerability matches" data-fr="correspondances paquet–vulnérabilité">package–vulnerability matches</p><small data-en="8 critical matches remained" data-fr="8 correspondances critiques restantes">8 critical matches remained</small></article>
+        </div>
+        <div class="appsec-note" data-en="The base image and application dependencies were changed together, so the reduction cannot be assigned to one fix. The hardened image still had findings; a scan does not prove an application is vulnerability-free." data-fr="L'image de base et les dépendances ont été modifiées ensemble : la baisse ne peut donc pas être attribuée à une seule correction. Des constats subsistaient dans l'image durcie ; un scan ne prouve pas l'absence de vulnérabilités.">The base image and application dependencies were changed together, so the reduction cannot be assigned to one fix. The hardened image still had findings; a scan does not prove an application is vulnerability-free.</div>
+        <div class="appsec-grid">
+          <article class="appsec-block"><h3 data-en="Trivy: image and inventory" data-fr="Trivy : image et inventaire">Trivy: image and inventory</h3><p data-en="The team reviewed dependencies, Docker configuration and a fictional secret, then generated an image SBOM to inventory components." data-fr="L'équipe a examiné les dépendances, la configuration Docker et un secret fictif, puis généré un SBOM pour inventorier les composants de l'image.">The team reviewed dependencies, Docker configuration and a fictional secret, then generated an image SBOM to inventory components.</p></article>
+          <article class="appsec-block"><h3 data-en="Aikido: repository and code" data-fr="Aikido : dépôt et code">Aikido: repository and code</h3><p data-en="Aikido flagged potential SQL injection in the initial code. In the 21 November branch review, it was no longer listed after parameterized queries were introduced; missing security headers remained." data-fr="Aikido a signalé une injection SQL potentielle dans le code initial. Lors de la revue du 21 novembre, elle n'était plus listée après l'ajout de requêtes paramétrées ; les en-têtes de sécurité manquants restaient signalés.">Aikido flagged potential SQL injection in the initial code. In the 21 November branch review, it was no longer listed after parameterized queries were introduced; missing security headers remained.</p></article>
+        </div>
+        <p data-en="The two tools scan and group different targets: Aikido repository issues should not be added to or compared directly with Trivy image counts." data-fr="Les deux outils analysent et regroupent des cibles différentes : les alertes Aikido du dépôt ne doivent pas être additionnées ou comparées directement aux totaux Trivy de l'image.">The two tools scan and group different targets: Aikido repository issues should not be added to or compared directly with Trivy image counts.</p>
+      </section>
+
+      <section class="appsec-section" id="contribution" aria-labelledby="contribution-title">
+        <p class="appsec-kicker" data-en="03 / Contribution" data-fr="03 / Contribution">03 / Contribution</p>
+        <h2 id="contribution-title" data-en="My work within the team." data-fr="Ma contribution au sein du binôme.">My work within the team.</h2>
+        <div class="appsec-grid">
+          <article class="appsec-block"><h3 data-en="Application and remediation" data-fr="Application et remédiation">Application and remediation</h3><p data-en="Built the containerized task manager, reviewed Aikido results and prepared the separate hardened version, including parameterized SQL, dependency updates and a non-root container." data-fr="Création du gestionnaire de tâches conteneurisé, analyse des résultats Aikido et préparation de la version durcie séparée : requêtes paramétrées, mise à jour des dépendances et conteneur non-root.">Built the containerized task manager, reviewed Aikido results and prepared the separate hardened version, including parameterized SQL, dependency updates and a non-root container.</p></article>
+          <article class="appsec-block"><h3 data-en="Automation and documentation" data-fr="Automatisation et documentation">Automation and documentation</h3><p data-en="Added a GitHub Actions workflow for Trivy file and image scans, prepared local Kubernetes manifests and documented the comparison alongside Saad's Trivy work." data-fr="Ajout d'un workflow GitHub Actions pour les scans Trivy des fichiers et de l'image, préparation des manifestes Kubernetes locaux et documentation de la comparaison aux côtés du travail Trivy de Saad.">Added a GitHub Actions workflow for Trivy file and image scans, prepared local Kubernetes manifests and documented the comparison alongside Saad's Trivy work.</p></article>
+        </div>
+      </section>
+
+      <section class="appsec-section" id="scope" aria-labelledby="scope-title">
+        <p class="appsec-kicker" data-en="04 / Scope and limits" data-fr="04 / Périmètre et limites">04 / Scope and limits</p>
+        <h2 id="scope-title" data-en="A laboratory, not a production deployment." data-fr="Un laboratoire, pas un déploiement de production.">A laboratory, not a production deployment.</h2>
+        <p data-en="The original application is intentionally insecure and intended for local practice. The CI workflow records findings without failing on them; Kubernetes manifests were prepared for local use, not presented here as a production deployment. The shared repository and raw scan reports are private, so this page is a public summary rather than a public code release." data-fr="L'application initiale est volontairement vulnérable et destinée à une pratique locale. Le workflow CI enregistre les constats sans échouer à cause de ceux-ci ; les manifestes Kubernetes sont préparés pour un usage local, sans revendiquer de déploiement en production. Le dépôt partagé et les rapports bruts sont privés : cette page est une présentation publique, pas une publication du code.">The original application is intentionally insecure and intended for local practice. The CI workflow records findings without failing on them; Kubernetes manifests were prepared for local use, not presented here as a production deployment. The shared repository and raw scan reports are private, so this page is a public summary rather than a public code release.</p>
+        <div class="actions"><a class="btn primary" href="../../labs.html#appsec-audit-lab" data-en="Back to Labs" data-fr="Retour aux Labs">Back to Labs</a><a class="btn" href="mailto:alladokossirichard2025@gmail.com" data-en="Discuss this project" data-fr="Discuter de ce projet">Discuss this project</a></div>
+      </section>
+      <footer class="footer mono"><span data-en="AppSec Audit Lab — academic team project" data-fr="AppSec Audit Lab — projet académique en binôme">AppSec Audit Lab — academic team project</span><small data-en="Results recorded in November 2026" data-fr="Résultats enregistrés en novembre 2026">Results recorded in November 2026</small></footer>
+    </main>
+  </div>
+  <script src="../../assets/lang.js?v=20261028-edu-soc" defer></script>
+  <script src="../../assets/main.js?v=20261103-recruiter" defer></script>
+  <script src="../../assets/portfolio-ui.js?v=20261112-blue" defer></script>
+</body>
+</html>

@@ -211,7 +211,6 @@ const translations = {
   "Read local writeup": "Lire le writeup local",
   "Open blog": "Ouvrir le blog",
   "Discuss case study": "Discuter du cas pratique",
-  "Last updated: October 2026": "Dernière mise à jour : octobre 2026",
   "02 / Projects": "02 / Projets",
   "03 / Proof": "03 / Preuves",
   "Offensive Security": "Sécurité offensive",

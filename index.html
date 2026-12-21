@@ -20,7 +20,6 @@
   <link rel="stylesheet" href="assets/site.css?v=20261103-recruiter" />
   <link rel="stylesheet" href="assets/portfolio-refresh.css?v=20261114-previews" />
   <link rel="stylesheet" href="assets/evidence-atlas.css?v=20261115-02" />
-  <link rel="stylesheet" href="assets/career-pathways.css?v=20261118-01" />
   <link rel="canonical" href="https://allakori.github.io/" />
   <script type="application/ld+json">
 {
@@ -68,6 +67,7 @@
 }
   </script>
   <link rel="stylesheet" href="assets/editorial.css?v=20261118-writing">
+  <link rel="stylesheet" href="assets/home-focus.css?v=20261221-01">
   <style>
     .editorial-footer-social a { width: 64px; min-width: 64px; height: 54px; padding: 0; }
     .editorial-footer-social .social-brand-icon { display: block; width: 23px; height: 23px; object-fit: contain; }
@@ -126,30 +126,33 @@
  </div></section>
 
 <section class="section" id="selected-work">
-  <div class="section-head"><div><p class="meta" data-en="Selected work" data-fr="Réalisations sélectionnées">Selected work</p><h2 data-en="Selected security work." data-fr="Quelques réalisations en cybersécurité.">Selected security work.</h2></div><p class="section-note" data-en="Three investigations and engineering projects, documented with scope and reproducible evidence." data-fr="Trois investigations et projets d’ingénierie documentés, avec un périmètre et des preuves vérifiables.">Three investigations and engineering projects, documented with scope and reproducible evidence.</p></div>
+  <div class="section-head"><div><p class="meta" data-en="Selected work" data-fr="Réalisations sélectionnées">Selected work</p><h2 data-en="Recent work, with evidence." data-fr="Projets récents, avec preuves.">Recent work, with evidence.</h2></div><p class="section-note" data-en="Three projects to start with; the full archive is organized by project, lab and writeup." data-fr="Trois projets pour commencer ; le reste est classé par projets, labs et writeups.">Three projects to start with; the full archive is organized by project, lab and writeup.</p></div>
   <div class="grid grid-2 recruiter-work editorial-work-grid">
     <article class="card evidence-card">
-      <div class="case-preview cp-audit" role="img" aria-label="AltoroJ risk review. Nine assets and twelve identified risks, including SQL injection, cross-site scripting and access-control issues.">
-          <div class="cp-top"><span class="cp-top-title">ALTOROJ / SECURITY REVIEW</span><span class="cp-status">RISK REGISTER</span></div>
-          <div class="cp-audit-layout">
-            <div class="cp-audit-metrics">
-              <div class="cp-metric"><strong>09</strong><small>ASSETS</small></div>
-              <div class="cp-metric"><strong>12</strong><small>RISKS</small></div>
-              <div class="cp-risk-bars"><span class="cp-risk-critical" title="1 critical"></span><span class="cp-risk-high" title="7 high"></span><span class="cp-risk-medium" title="4 medium"></span></div>
-              <div class="cp-risk-legend"><span>1 CRITICAL</span><span>7 HIGH</span><span>4 MEDIUM</span></div>
-            </div>
-            <div class="cp-audit-findings">
-              <div class="cp-audit-row"><span>SQL injection</span><b class="cp-critical">CVSS 9.8</b></div>
-              <div class="cp-audit-row"><span>Broken access control</span><b class="cp-high">HIGH</b></div>
-              <div class="cp-audit-row"><span>Reflected XSS</span><b class="cp-medium">MEDIUM</b></div>
-            </div>
-          </div>
-        </div>
-      <p class="meta" data-en="01 / Application Security" data-fr="01 / Sécurité applicative">01 / Application Security</p>
-      <h3>AltoroJ Banking Security Assessment</h3>
-      <p data-en="Academic black-box audit of a deliberately vulnerable banking demo: 9 assets, 12 prioritized risks, manual SQLi, XSS and broken-access-control validation." data-fr="Audit académique en boîte noire d'une application bancaire de démonstration : 9 actifs, 12 risques priorisés, validation manuelle SQLi, XSS et contrôle d'accès défaillant.">Academic black-box audit of a deliberately vulnerable banking demo: 9 assets, 12 prioritized risks, manual SQLi, XSS and broken-access-control validation.</p>
-      <div class="tags"><span class="tag">OWASP</span><span class="tag">CVSS v3.1</span><span class="tag">Risk</span></div>
-      <div class="actions"><a class="btn primary" href="https://github.com/ALLAKORI/ALLAKORI.github.io/blob/main/case-studies/altoroj-banking-risk-assessment/README.md" target="_blank" rel="noopener noreferrer">Read case study</a></div>
+      <div class="case-preview cp-showcase" role="img" aria-label="SPECTRA evaluates a fictional chatbot using scenarios, evidence-linked verdicts and human review for ambiguous results.">
+        <div class="cp-top"><span class="cp-top-title">SPECTRA / AI SECURITY</span><span class="cp-status">DEC 2026</span></div>
+        <strong class="cp-showcase-title">LLM security evaluation</strong>
+        <div class="cp-showcase-flow"><span>Scenario</span><span>Verdict</span><span>Evidence</span></div>
+        <small>Fictional chatbot · controlled checks</small>
+      </div>
+      <p class="meta" data-en="01 / AI Security · Academic project" data-fr="01 / Sécurité de l’IA · Projet académique">01 / AI Security · Academic project</p>
+      <h3>SPECTRA</h3>
+      <p data-en="Evaluated a fictional chatbot with controlled scenarios, evidence-linked verdicts and human review for ambiguous results." data-fr="Évaluation d’un chatbot fictif : scénarios contrôlés, verdicts reliés aux preuves et examen humain des cas ambigus.">Evaluated a fictional chatbot with controlled scenarios, evidence-linked verdicts and human review for ambiguous results.</p>
+      <div class="tags"><span class="tag">LLM Security</span><span class="tag">Python</span><span class="tag">Evaluation</span></div>
+      <div class="actions"><a class="btn primary" href="case-studies/llm-red-team-agent/" data-en="Read case study" data-fr="Lire l’étude de cas">Read case study</a></div>
+    </article>
+    <article class="card evidence-card">
+      <div class="case-preview cp-showcase" role="img" aria-label="AppSec Audit Lab compares vulnerability and configuration findings from Trivy and Aikido before and after hardening.">
+        <div class="cp-top"><span class="cp-top-title">APPSEC / AUDIT LAB</span><span class="cp-status">DEC 2026</span></div>
+        <strong class="cp-showcase-title">From findings to fixes</strong>
+        <div class="cp-showcase-flow"><span>Baseline</span><span>Harden</span><span>Compare</span></div>
+        <small>Trivy · Aikido · team project</small>
+      </div>
+      <p class="meta" data-en="02 / Application Security · Team project" data-fr="02 / Sécurité applicative · Projet en binôme">02 / Application Security · Team project</p>
+      <h3>AppSec Audit Lab</h3>
+      <p data-en="Audited an intentionally vulnerable local app, compared Trivy and Aikido findings, and documented hardening results with a teammate." data-fr="Audit d’une application locale volontairement vulnérable, comparaison Trivy et Aikido et documentation des corrections en binôme.">Audited an intentionally vulnerable local app, compared Trivy and Aikido findings, and documented hardening results with a teammate.</p>
+      <div class="tags"><span class="tag">AppSec</span><span class="tag">Trivy</span><span class="tag">Remediation</span></div>
+      <div class="actions"><a class="btn primary" href="case-studies/appsec-audit-lab/" data-en="Read case study" data-fr="Lire l’étude de cas">Read case study</a></div>
     </article>
     <article class="card evidence-card">
       <div class="case-preview cp-url" role="img" aria-label="CyberVeille PME URL-analysis workflow: validate a URL, check URLhaus, extract features, estimate risk with a machine-learning model, and record or alert. The displayed URL is illustrative.">
@@ -164,56 +167,18 @@
           </div>
           <div class="cp-url-footer"><span>SQLite history</span><span>SMTP alerts when configured</span></div>
         </div>
-      <p class="meta" data-en="02 / Threat Intelligence · PFA" data-fr="02 / Threat Intelligence · PFA">02 / Threat Intelligence · PFA</p>
+      <p class="meta" data-en="03 / Threat Intelligence · PFA" data-fr="03 / Threat Intelligence · PFA">03 / Threat Intelligence · PFA</p>
       <h3>CyberVeille PME</h3>
       <p data-en="Python MVP for suspicious URL analysis, combining URLhaus, ML scoring, SQLite history, configurable SMTP alerts and automated tests." data-fr="MVP Python d'analyse d'URL suspectes : URLhaus, scoring ML, historique SQLite, alertes SMTP configurables et tests automatisés.">Python MVP for suspicious URL analysis, combining URLhaus, ML scoring, SQLite history, configurable SMTP alerts and automated tests.</p>
       <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span></div>
       <div class="actions"><a class="btn" href="https://github.com/ALLAKORI/STAGE_PFA_CMRPI" target="_blank" rel="noopener noreferrer">Code &amp; tests</a></div>
     </article>
-    <article class="card evidence-card">
-      <div class="case-preview cp-investigation" role="img" aria-label="Volt Typhoon Splunk investigation: correlating account takeover, WMIC execution, web-shell persistence and log cleanup into an incident timeline, with IOC and MITRE ATTACK mapping.">
-          <div class="cp-top"><span class="cp-top-title">SPLUNK / INCIDENT TIMELINE</span><span class="cp-status">DFIR</span></div>
-          <div class="cp-searchline"><span class="cp-search-prompt">›</span><code>index=* | correlate events</code><span class="cp-search-indicator">●</span></div>
-          <div class="cp-incident-flow">
-            <div class="cp-incident-event"><span class="cp-incident-dot"></span><strong>Account</strong><small>ADSelfService</small></div>
-            <div class="cp-incident-event"><span class="cp-incident-dot"></span><strong>Execution</strong><small>WMIC</small></div>
-            <div class="cp-incident-event"><span class="cp-incident-dot"></span><strong>Persistence</strong><small>Web shell</small></div>
-            <div class="cp-incident-event"><span class="cp-incident-dot"></span><strong>Cleanup</strong><small>Event logs</small></div>
-          </div>
-          <div class="cp-investigation-footer"><span>IOC extraction</span><span>MITRE ATT&amp;CK mapping</span></div>
-        </div>
-      <p class="meta" data-en="03 / SOC · Incident investigation" data-fr="03 / SOC · Investigation d'incident">03 / SOC · Incident investigation</p>
-      <h3>Volt Typhoon Intrusion Investigation</h3>
-      <p data-en="Reconstructed a simulated intrusion from Splunk logs, with timeline, IOC extraction, MITRE ATT&amp;CK mapping and detection ideas." data-fr="Reconstitution d'une intrusion simulée dans Splunk : chronologie, IOC, mapping MITRE ATT&amp;CK et pistes de détection.">Reconstructed a simulated intrusion from Splunk logs, with timeline, IOC extraction, MITRE ATT&CK mapping and detection ideas.</p>
-      <div class="tags"><span class="tag">Splunk</span><span class="tag">IOC</span><span class="tag">MITRE ATT&amp;CK</span></div>
-      <div class="actions"><a class="btn" href="writeups/tryhackme/volt-typhoon/index.html">Read investigation</a></div>
-    </article>
-    
   </div>
-<details class="editorial-additional-work"><summary data-en="Additional case study · Linux compromise and forensics +" data-fr="Étude complémentaire · Compromission Linux et investigation +">Additional case study · Linux compromise and forensics +</summary><article class="card evidence-card">
-      <div class="case-preview cp-forensics" role="img" aria-label="Linux compromise and forensic lab: review SSH authentication evidence, correlate auditd and sudo activity, reconstruct the incident timeline and apply UFW and Fail2ban hardening.">
-          <div class="cp-top"><span class="cp-top-title">LINUX / INCIDENT RESPONSE</span><span class="cp-status">LAB ENVIRONMENT</span></div>
-          <div class="cp-forensics-layout">
-            <div class="cp-terminal">
-              <div class="cp-terminal-head"><span class="cp-terminal-dots">● ● ●</span><span>auth.log + auditd</span></div>
-              <div class="cp-terminal-row"><em>01</em><span>SSH brute-force</span><b>DETECT</b></div>
-              <div class="cp-terminal-row"><em>02</em><span>sudo / useradd</span><b>REVIEW</b></div>
-              <div class="cp-terminal-row"><em>03</em><span>IOC timeline</span><b>CORRELATE</b></div>
-            </div>
-            <div class="cp-response">
-              <span class="cp-response-kicker">RESPONSE</span>
-              <div class="cp-response-path"><span>Contain</span><i></i><span>Harden</span><i></i><span>Retest</span></div>
-              <div class="cp-response-tags"><span>UFW</span><span>Fail2ban</span></div>
-            </div>
-          </div>
-        </div>
-      <p class="meta" data-en="04 / Linux · Red Team / Blue Team" data-fr="04 / Linux · Red Team / Blue Team">04 / Linux · Red Team / Blue Team</p>
-      <h3>Linux Compromise &amp; Forensic Lab</h3>
-      <p data-en="Controlled compromise, SSH/sudo/auditd evidence, incident timeline, remediation and retests with UFW and Fail2ban." data-fr="Compromission contrôlée, preuves SSH/sudo/auditd, chronologie, remédiation et retests avec UFW et Fail2ban.">Controlled compromise, SSH/sudo/auditd evidence, incident timeline, remediation and retests with UFW and Fail2ban.</p>
-      <div class="tags"><span class="tag">Linux</span><span class="tag">DFIR</span><span class="tag">Hardening</span></div>
-      <div class="actions"><a class="btn" href="https://github.com/ALLAKORI/Linux-Server-Compromise-Forensic-Investigation-Lab" target="_blank" rel="noopener noreferrer">GitHub evidence</a></div>
-    </article></details>
-  <div class="actions"><a class="btn" href="projects.html">Explore all projects</a><a class="btn secondary-link" href="writeups.html">Technical write-ups</a></div>
+  <nav class="home-next" aria-label="Explore more work">
+    <a href="projects.html" data-en="All projects →" data-fr="Tous les projets →">All projects →</a>
+    <a href="labs.html" data-en="Security labs →" data-fr="Labs de sécurité →">Security labs →</a>
+    <a href="writeups.html" data-en="Technical writeups →" data-fr="Writeups techniques →">Technical writeups →</a>
+  </nav>
 </section>
 
 <section class="section evidence-section" id="experience" aria-labelledby="experience-title">
@@ -240,43 +205,6 @@
         <div class="evidence-experience-links"><a href="projects.html#onee" data-en="View project workflow ↗" data-fr="Voir le schéma du projet ↗">View project workflow ↗</a><a href="https://github.com/ALLAKORI/Defaut-Pompe-Prediction" target="_blank" rel="noreferrer" data-en="Open repository ↗" data-fr="Voir le dépôt ↗">Open repository ↗</a></div>
       </div>
     </article>
-  </div>
-</section>
-
-<section class="section evidence-section" id="skills" aria-labelledby="skills-title">
-  <div class="section-head">
-    <div><p class="meta">Capability map / Evidence-backed</p><h2 id="skills-title" data-en="Technical expertise, with evidence." data-fr="Compétences techniques, avec preuves.">Technical expertise, with evidence.</h2></div>
-    <p class="section-note" data-en="A selected toolkit, not self-rated percentages. Each discipline leads to public evidence." data-fr="Une sélection d'outils, sans pourcentages subjectifs. Chaque domaine mène à une preuve publique.">A selected toolkit, not self-rated percentages. Each discipline leads to public evidence.</p>
-  </div>
-  <div class="evidence-skill-grid">
-  <article class="evidence-skill-card">
-    <span class="evidence-skill-index">01 / FIELD</span>
-    <h3 data-en="01 / Offensive Security" data-fr="01 / Sécurité offensive">01 / Offensive Security</h3>
-    <p data-en="Web application testing, authorization, SQL injection, XSS and risk-based reporting." data-fr="Audit web, autorisations, injections SQL, XSS et analyse des risques.">Web application testing, authorization, SQL injection, XSS and risk-based reporting.</p>
-    <div class="evidence-tech-tags"><span>Burp Suite</span><span>Nmap</span><span>OWASP</span><span>CVSS 3.1</span></div>
-    <a class="evidence-proof-link" href="labs.html#altoroj"  data-en="AltoroJ banking assessment ↗" data-fr="Audit bancaire AltoroJ ↗">AltoroJ banking assessment ↗</a>
-  </article>
-<article class="evidence-skill-card">
-    <span class="evidence-skill-index">02 / FIELD</span>
-    <h3 data-en="02 / Identity &amp; Active Directory" data-fr="02 / Identité et Active Directory">02 / Identity &amp; Active Directory</h3>
-    <p data-en="Kerberos, domain enumeration, authentication flows and access-control reasoning." data-fr="Kerberos, énumération de domaines, authentification et contrôle d'accès.">Kerberos, domain enumeration, authentication flows and access-control reasoning.</p>
-    <div class="evidence-tech-tags"><span>Kerberos</span><span>BloodHound</span><span>Impacket</span><span>IAM</span></div>
-    <a class="evidence-proof-link" href="https://allakori.github.io/writeups/posts/tryhackme-reset-hard-active-directory-case-study/" target="_blank" rel="noreferrer" data-en="Reset (Hard) technical writeup ↗" data-fr="Write-up technique Reset (Hard) ↗">Reset (Hard) technical writeup ↗</a>
-  </article>
-<article class="evidence-skill-card">
-    <span class="evidence-skill-index">03 / FIELD</span>
-    <h3 data-en="03 / SOC &amp; Incident Response" data-fr="03 / SOC et réponse à incident">03 / SOC &amp; Incident Response</h3>
-    <p data-en="Log triage, timeline reconstruction, indicators of compromise and Linux hardening." data-fr="Triage des journaux, chronologies, indicateurs de compromission et durcissement Linux.">Log triage, timeline reconstruction, indicators of compromise and Linux hardening.</p>
-    <div class="evidence-tech-tags"><span>Splunk</span><span>Wireshark</span><span>auditd</span><span>UFW</span></div>
-    <a class="evidence-proof-link" href="writeups/tryhackme/volt-typhoon/index.html"  data-en="Volt Typhoon investigation ↗" data-fr="Investigation Volt Typhoon ↗">Volt Typhoon investigation ↗</a>
-  </article>
-<article class="evidence-skill-card">
-    <span class="evidence-skill-index">04 / FIELD</span>
-    <h3 data-en="04 / AI &amp; Security Engineering" data-fr="04 / IA et ingénierie sécurité">04 / AI &amp; Security Engineering</h3>
-    <p data-en="Python applications, URL threat detection, RAG, API controls and automated testing." data-fr="Applications Python, détection d'URL, RAG, protections API et tests automatisés.">Python applications, URL threat detection, RAG, API controls and automated testing.</p>
-    <div class="evidence-tech-tags"><span>Python</span><span>FastAPI</span><span>Scikit-learn</span><span>Qdrant</span></div>
-    <a class="evidence-proof-link" href="https://github.com/ALLAKORI/STAGE_PFA_CMRPI" target="_blank" rel="noreferrer" data-en="CyberVeille PME: code and tests ↗" data-fr="CyberVeille PME : code et tests ↗">CyberVeille PME: code and tests ↗</a>
-  </article>
   </div>
 </section>
 
@@ -424,23 +352,6 @@
         </div>
       </section>
 
-<section class="section editorial-resource-index" id="career-pathways" aria-labelledby="career-pathways-heading"><h2 id="career-pathways-heading" data-en="More technical evidence" data-fr="Autres preuves techniques">More technical evidence</h2><div class="editorial-resource-links"><a href="https://github.com/ALLAKORI/ALLAKORI.github.io/blob/main/case-studies/altoroj-banking-risk-assessment/README.md" data-en="AltoroJ · Web security assessment" data-fr="AltoroJ · audit de sécurité Web">AltoroJ · Web security assessment</a>
-<a href="https://allakori.github.io/writeups/posts/tryhackme-reset-hard-active-directory-case-study/" data-en="Reset (Hard) · Active Directory lab" data-fr="Reset (Hard) · laboratoire Active Directory">Reset (Hard) · Active Directory lab</a>
-<a href="https://allakori.github.io/writeups/posts/volt-typhoon-intrusion/" data-en="Volt Typhoon · Splunk investigation" data-fr="Volt Typhoon · investigation Splunk">Volt Typhoon · Splunk investigation</a>
-<a href="https://github.com/ALLAKORI/Linux-Server-Compromise-Forensic-Investigation-Lab" data-en="Linux compromise · forensic lab" data-fr="Compromission Linux · laboratoire DFIR">Linux compromise · forensic lab</a>
-<a href="case-studies/llm-red-team-agent/" data-en="LLM Red Team · technical case study" data-fr="Red Team LLM · étude de cas technique">LLM Red Team · technical case study</a>
-<a href="projects.html#chatbot-usms" data-en="Chatbot USMS · secure RAG design" data-fr="Chatbot USMS · architecture RAG sécurisée">Chatbot USMS · secure RAG design</a></div></section>
-
-<details class="editorial-site-index"><summary data-en="Explore all sections and archived links" data-fr="Explorer toutes les sections et liens historiques">Explore all sections and archived links</summary><nav class="evidence-jump" aria-label="Explore this portfolio">
-  <span class="evidence-jump-label" data-en="Explore my work" data-fr="Explorer mon travail">Explore my work</span>
-  <a href="#whoami" data-en="Who am I?" data-fr="Qui suis-je ?">Who am I?</a>
-  <a href="#career-pathways" data-en="Explore specializations" data-fr="Explorer les spécialités" class="career-nav-entry">Explore specializations</a>
-  <a href="#skills" data-en="Skills &amp; evidence" data-fr="Compétences &amp; preuves">Skills &amp; evidence</a>
-  <a href="#experience" data-en="Experience" data-fr="Expérience">Experience</a>
-  <a href="#evidence-atlas" data-en="Evidence Atlas" data-fr="Atlas des preuves">Evidence Atlas</a>
-  <a href="https://allakori.github.io/writeups/" target="_blank" rel="noreferrer" data-en="Technical blog ↗" data-fr="Blog technique ↗">Technical blog ↗</a>
-</nav></details>
-
 <section class="section">
         <div class="contact-panel">
           <div>
@@ -464,7 +375,7 @@
         <a href="https://profile.hackthebox.com/profile/019d03a0-4529-7233-b8f5-6fe1e7a7e02b" target="_blank" rel="noreferrer" aria-label="Hack The Box" title="Hack The Box"><img class="social-brand-icon" src="https://cdn.simpleicons.org/hackthebox/9FEF00" alt="" aria-hidden="true"></a>
         <a href="mailto:alladokossirichard2025@gmail.com" aria-label="Email" title="Email"><svg class="social-brand-icon social-mail-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 6.5h17v11h-17z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div></div>
-  <footer class="footer mono">2026 Kossi Richard Allado. Cybersecurity & Applied AI portfolio.<small>Last updated: November 2026</small></footer>
+  <footer class="footer mono">2026 Kossi Richard Allado. Cybersecurity & Applied AI portfolio.</footer>
     </main>
   </div>
   <script src="assets/lang.js?v=20261028-edu-soc" defer></script>

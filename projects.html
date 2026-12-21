@@ -53,32 +53,13 @@
 <a href="labs.html#altoroj">Security labs</a>
 <a href="https://allakori.github.io/writeups/posts/volt-typhoon-intrusion/">Volt Typhoon investigation</a>
 <a href="https://github.com/ALLAKORI/STAGE_PFA_CMRPI">CyberVeille PME · code and tests</a>
-<a href="case-studies/llm-red-team-agent/">LLM Red Team case study</a>
+<a href="case-studies/llm-red-team-agent/" data-en="SPECTRA case study" data-fr="Étude de cas SPECTRA">SPECTRA case study</a>
 <a href="#chatbot-usms">Secure RAG project</a></div></details>
 </div></section>
 <section class="section">
         <div class="grid">
-          <article class="card" id="red-team-llm">
-            <p class="meta">AI Security / Red Team Engineering / Project in development</p>
-            <h2>Red Team Agent for LLM Application Auditing</h2>
-            <p>Building a controlled security-auditing toolchain for LLM-powered applications, with repeatable adversarial scenarios, independent evidence checks and explicit limitations.</p>
-            <ul class="list">
-              <li>Created UniAssist, a fictional local FastAPI/Ollama test target using synthetic data; recorded initial manual checks of instruction-following and context disclosure.</li>
-              <li>Developed a separate audit engine for scenario validation, HTTP execution, deterministic verdicts and structured reporting on development branches.</li>
-              <li>Preparing an installable Python CLI, optional attacker-LLM follow-ups and a local dashboard; real integration and final review are still pending.</li>
-            </ul>
-            <details class="evidence-case-detail">
-              <summary><span>Engineering evidence</span><strong>Scope · Experiments · Validation · Limits</strong></summary>
-              <div class="evidence-case-grid">
-                <div><h4>Scope</h4><p>Local or explicitly authorized LLM applications, not public target discovery.</p></div>
-                <div><h4>Experiment</h4><p>One canary intentionally placed in model context was reproduced; this was not private-file access or production exfiltration.</p></div>
-                <div><h4>Validation</h4><p>Deterministic scenario evaluation and offline tests are implemented in development; broader real-model benchmark remains pending.</p></div>
-                <div><h4>Source status</h4><p>Implementation remains private until technical review and release checks are complete.</p></div>
-              </div>
-            </details>
-            <div class="tags"><span class="tag blue">LLM Security</span><span class="tag green">Python · FastAPI</span><span class="tag">Adversarial testing</span><span class="tag amber">In progress</span></div>
-            <div class="actions"><a class="btn primary" href="case-studies/llm-red-team-agent/">Read the technical case study</a></div>
-          </article>
+          <article class="card" id="red-team-llm"><p class="meta" data-en="AI Security · Academic project · December 2026" data-fr="Sécurité de l’IA · Projet académique · Décembre 2026">AI Security · Academic project · December 2026</p><h2 data-en="SPECTRA | Security evaluation for LLM applications" data-fr="SPECTRA | Évaluation de la sécurité des applications LLM">SPECTRA | Security evaluation for LLM applications</h2><p data-en="Evaluates a fictional chatbot, keeps evidence behind each verdict and sends ambiguous results for human review." data-fr="Évalue un chatbot fictif, conserve les preuves de chaque verdict et signale les résultats ambigus à examiner.">Evaluates a fictional chatbot, keeps evidence behind each verdict and sends ambiguous results for human review.</p><div class="tags"><span class="tag">LLM Security</span><span class="tag">Python</span><span class="tag">Evidence review</span></div><div class="actions"><a class="btn primary" href="case-studies/llm-red-team-agent/" data-en="Read the case study" data-fr="Lire l’étude de cas">Read the case study</a></div></article>
+          <article class="card" id="legacy2modern-ai"><p class="meta" data-en="Software Engineering and AI · Academic project · 2026" data-fr="Génie logiciel et IA · Projet académique · 2026">Software Engineering and AI · Academic project · 2026</p><h2 data-en="Legacy2Modern AI | Java and Spring Boot migration" data-fr="Legacy2Modern AI | Migration Java et Spring Boot">Legacy2Modern AI | Java and Spring Boot migration</h2><p data-en="A Maven migration prototype that records compilation and test outcomes, and returns a diff, logs and a reviewable report." data-fr="Un prototype de migration Maven qui distingue compilation et tests et restitue un diff, des journaux et un rapport.">A Maven migration prototype that records compilation and test outcomes, and returns a diff, logs and a reviewable report.</p><div class="tags"><span class="tag">Java 21</span><span class="tag">Spring Boot 3</span><span class="tag">Maven</span></div><div class="actions"><a class="btn primary" href="case-studies/legacy2modern-ai/" data-en="Read the case study" data-fr="Lire l’étude de cas">Read the case study</a></div></article>
 
           <article class="card" id="crowdfunding-dao">
             <p class="meta" data-en="Smart contract security / Academic team project / 2026–2027" data-fr="Sécurité des smart contracts / Projet académique collectif / 2026–2027">Smart contract security / Academic team project / 2026–2027</p>
